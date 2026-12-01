@@ -1,6 +1,7 @@
 import unittest
 from models import Customer, MenuItem, Order, Restaurant
 
+
 class TestModels(unittest.TestCase):
     def test_customer_creation(self):
         self.assertEqual(Customer(1, "Jordan").name, "Jordan")
@@ -26,6 +27,7 @@ class TestModels(unittest.TestCase):
         restaurant.add_customer(Customer(1, "Jordan"))
         with self.assertRaises(ValueError):
             restaurant.add_customer(Customer(1, "Taylor"))
+
 
 if __name__ == "__main__":
     unittest.main()

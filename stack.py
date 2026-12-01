@@ -3,8 +3,10 @@ class _StackNode:
         self.value = value
         self.next = None
 
+
 class OrderHistoryStack:
     """LIFO stack implemented with linked nodes."""
+
     def __init__(self):
         self._top = None
         self._size = 0
@@ -27,6 +29,15 @@ class OrderHistoryStack:
         if self.is_empty():
             raise IndexError("Cannot peek at an empty stack.")
         return self._top.value
+
+    def to_list(self):
+        """Return history from most recent to oldest without removing it."""
+        values = []
+        current = self._top
+        while current is not None:
+            values.append(current.value)
+            current = current.next
+        return values
 
     def is_empty(self):
         return self._top is None

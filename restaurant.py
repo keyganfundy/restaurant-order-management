@@ -2,8 +2,10 @@ from models import Order
 from order_queue import OrderQueue
 from stack import OrderHistoryStack
 
+
 class RestaurantOrderManager:
     """Coordinates restaurant orders using the custom Queue and Stack."""
+
     def __init__(self, restaurant):
         self.restaurant = restaurant
         self.order_queue = OrderQueue()
@@ -27,6 +29,17 @@ class RestaurantOrderManager:
         self.order_queue.enqueue(order)
         return order
 
+    def search_orders(self, search_term):
+        """Case-insensitive search by order ID or customer name."""
+        term = str(search_term).strip().lower()
+        if not term:
+            return []
+        return [
+            order for order in self.restaurant.orders
+            if term in str(order.order_id).lower()
+            or term in order.customer.name.lower()
+        ]
+
     def sort_orders_by_id(self):
         """Programmer-written insertion sort; returns a new sorted list."""
         sorted_orders = self.restaurant.orders.copy()
@@ -38,3 +51,9 @@ class RestaurantOrderManager:
                 j -= 1
             sorted_orders[j + 1] = key
         return sorted_orders
+
+    def pending_orders(self):
+        return self.order_queue.to_list()
+
+    def completed_orders(self):
+        return self.order_history.to_list()

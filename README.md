@@ -10,17 +10,20 @@ Python Data Structures Final Project
 - Unit tests for models and data structures
 
 ## Sprint 2
-- Tkinter graphical interface with Menu, Customers, Create Order, and Order Display tabs
-- Input validation for required text, numeric IDs, and nonnegative prices
-- Order creation, item selection/removal, order totals, FIFO processing, and order display
-- Validation and regression unit tests
+- Tkinter GUI with Menu, Customers, Create Order, and Orders tabs
+- Input validation for required text and prices
+- Order creation, item selection/removal, totals, and order display
 
-## Requirements
-Python 3.10 or newer is recommended. Tkinter is included with most standard Windows Python installations.
+## Sprint 3
+- Queue is connected to order submission and processing in the GUI
+- Stack is connected to completed-order history
+- Search by order ID or customer name
+- Programmer-written insertion sort is available from the GUI
+- Undo last processed order moves it from the Stack back to the Queue
+- Queue/Stack contents are displayed without removing their items
+- Expanded automated tests for Queue, Stack, searching, sorting, processing, and undo
 
 ## Run the application
-From this folder:
-
 ```bash
 python main.py
 ```
@@ -30,5 +33,4 @@ python main.py
 python -m unittest discover -s tests -v
 ```
 
-## Notes
-The GUI currently stores data in memory. Closing the application clears the session. Saving data between sessions can be considered as a future enhancement if required.
+The application stores data in memory for the current session. Closing the application clears the session.

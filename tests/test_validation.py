@@ -1,6 +1,7 @@
 import unittest
 from validation import required_text, positive_integer, nonnegative_price
 
+
 class TestValidation(unittest.TestCase):
     def test_required_text_trims_spaces(self):
         self.assertEqual(required_text("  Burger  ", "Name"), "Burger")
@@ -22,6 +23,7 @@ class TestValidation(unittest.TestCase):
     def test_negative_price_rejected(self):
         with self.assertRaises(ValueError):
             nonnegative_price("-2.00")
+
 
 if __name__ == "__main__":
     unittest.main()

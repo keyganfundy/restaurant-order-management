@@ -3,8 +3,10 @@ class _QueueNode:
         self.value = value
         self.next = None
 
+
 class OrderQueue:
     """FIFO queue implemented with linked nodes."""
+
     def __init__(self):
         self._front = None
         self._rear = None
@@ -33,6 +35,15 @@ class OrderQueue:
         if self.is_empty():
             raise IndexError("Cannot peek at an empty queue.")
         return self._front.value
+
+    def to_list(self):
+        """Return queue contents from front to rear without removing them."""
+        values = []
+        current = self._front
+        while current is not None:
+            values.append(current.value)
+            current = current.next
+        return values
 
     def is_empty(self):
         return self._front is None

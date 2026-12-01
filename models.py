@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+
 @dataclass
 class Customer:
     customer_id: int
@@ -14,6 +15,7 @@ class Customer:
 
     def __str__(self):
         return f"{self.customer_id}: {self.name}"
+
 
 @dataclass
 class MenuItem:
@@ -31,6 +33,7 @@ class MenuItem:
 
     def __str__(self):
         return f"{self.name} - ${self.price:.2f}"
+
 
 @dataclass
 class Order:
@@ -59,6 +62,7 @@ class Order:
 
     def __str__(self):
         return f"Order #{self.order_id} | {self.customer.name} | ${self.total():.2f} | {self.status}"
+
 
 class Restaurant:
     def __init__(self, name: str):

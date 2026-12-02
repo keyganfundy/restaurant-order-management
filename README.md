@@ -34,3 +34,29 @@ python -m unittest discover -s tests -v
 ```
 
 The application stores data in memory for the current session. Closing the application clears the session.
+
+
+## Deleting a completed order from history
+
+On the Orders & History tab, select a row in the Order History - Stack table and click
+**Delete Selected History Order**. Confirm the prompt to remove that completed order
+from the custom Stack and from the restaurant's order records. The Queue is not changed, because the history table contains completed orders only.
+The Stack links are updated so the remaining history order sequence is preserved.
+
+## Deleting a pending order from the Queue
+
+On the Orders & History tab, select a row in the main Orders table whose status is
+**Pending**, then click **Delete Selected Pending Order**. Confirm the prompt to remove
+that order from the custom Queue and the restaurant's order records. Completed orders
+cannot be deleted with this button; use the history delete button for those. Removing
+an order from the middle of the Queue preserves the FIFO order of the remaining orders.
+
+## Reordering and testing insertion sort
+
+On the Orders & History tab, select a row with status **Pending** and use **Move forward**
+or **Move back** to move it one position in the live FIFO Queue. The Queue # column shows
+the current processing position.
+
+To exercise the programmer-written insertion sort, move one or more pending orders out of
+ID order, then click **Sort by Order ID (insertion sort)**. The pending Queue is sorted in
+place and the updated Queue # positions are shown immediately.

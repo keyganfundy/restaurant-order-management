@@ -29,6 +29,31 @@ class RestaurantOrderManager:
         self.order_queue.enqueue(order)
         return order
 
+    def delete_pending_order(self, order_id):
+        """Delete a pending order from the Queue and restaurant records."""
+        order = self.order_queue.remove_by_order_id(order_id)
+        self.restaurant.orders = [
+            existing for existing in self.restaurant.orders
+            if existing.order_id != order_id
+        ]
+        return order
+
+    def delete_completed_order(self, order_id):
+        """Delete a completed order from the history stack and restaurant records."""
+        order = self.order_history.remove_by_order_id(order_id)
+        self.restaurant.orders = [
+            existing for existing in self.restaurant.orders
+            if existing.order_id != order_id
+        ]
+        return order
+
+    def move_pending_order(self, order_id, direction):
+        """Move a pending order one position toward the front or rear."""
+        order = self.restaurant.find_order(order_id)
+        if order is None or order.status != "Pending":
+            raise ValueError(f"Order #{order_id} is not pending in the queue.")
+        return self.order_queue.move_by_order_id(order_id, direction)
+
     def search_orders(self, search_term):
         """Case-insensitive search by order ID or customer name."""
         term = str(search_term).strip().lower()
@@ -40,9 +65,10 @@ class RestaurantOrderManager:
             or term in order.customer.name.lower()
         ]
 
-    def sort_orders_by_id(self):
-        """Programmer-written insertion sort; returns a new sorted list."""
-        sorted_orders = self.restaurant.orders.copy()
+    @staticmethod
+    def _insertion_sort_orders(orders):
+        """Return a new list sorted by order ID using insertion sort."""
+        sorted_orders = orders.copy()
         for i in range(1, len(sorted_orders)):
             key = sorted_orders[i]
             j = i - 1
@@ -50,6 +76,17 @@ class RestaurantOrderManager:
                 sorted_orders[j + 1] = sorted_orders[j]
                 j -= 1
             sorted_orders[j + 1] = key
+        return sorted_orders
+
+    def sort_orders_by_id(self, orders=None):
+        """Programmer-written insertion sort; returns a new sorted list."""
+        source = self.restaurant.orders if orders is None else orders
+        return self._insertion_sort_orders(source)
+
+    def sort_pending_orders_by_id(self):
+        """Sort the pending queue in place with insertion sort."""
+        sorted_orders = self.sort_orders_by_id(self.pending_orders())
+        self.order_queue.replace(sorted_orders)
         return sorted_orders
 
     def pending_orders(self):

@@ -39,6 +39,25 @@ class OrderHistoryStack:
             current = current.next
         return values
 
+    def remove_by_order_id(self, order_id):
+        """Remove a matching order from anywhere in the stack while preserving order."""
+        previous = None
+        current = self._top
+
+        while current is not None:
+            if current.value.order_id == order_id:
+                if previous is None:
+                    self._top = current.next
+                else:
+                    previous.next = current.next
+                self._size -= 1
+                return current.value
+
+            previous = current
+            current = current.next
+
+        raise ValueError(f"Order #{order_id} was not found in the history stack.")
+
     def is_empty(self):
         return self._top is None
 
